@@ -1,0 +1,10 @@
+{
+  "id": "quick-capture",
+  "name": "Quick Capture",
+  "version": "1.0.0",
+  "minAppVersion": "0.15.0",
+  "description": "Quickly capture text and append it to today's daily note via a modal dialogue.",
+  "author": "Quick Capture",
+  "authorUrl": "",
+  "isDesktopOnly": false
+}

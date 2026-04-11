@@ -1,0 +1,96 @@
+/* Quick Capture — styles.css  v1.1.0 */
+
+.quick-capture-modal .modal-content {
+  padding: 24px 28px 20px;
+}
+
+.quick-capture-title {
+  margin: 0 0 14px;
+  font-size: 1.2em;
+}
+
+/* ---- Editor wrap (positions the suggestion list) ---- */
+
+.quick-capture-editor-wrap {
+  position: relative;
+}
+
+.quick-capture-textarea {
+  width: 100%;
+  min-height: 140px;
+  resize: vertical;
+  font-family: inherit;
+  font-size: var(--font-text-size);
+  line-height: 1.6;
+  padding: 10px 12px;
+  border-radius: var(--radius-s);
+  border: 1px solid var(--background-modifier-border);
+  background: var(--background-primary);
+  color: var(--text-normal);
+  box-sizing: border-box;
+  transition: border-color 0.15s ease;
+  display: block;
+}
+
+.quick-capture-textarea:focus {
+  outline: none;
+  border-color: var(--interactive-accent);
+  box-shadow: 0 0 0 2px rgba(var(--interactive-accent-rgb, 99, 102, 241), 0.18);
+}
+
+/* ---- Suggestion dropdown ---- */
+/* Mounted on <body> with position:fixed so it's never clipped by the modal */
+
+.quick-capture-suggestions {
+  display: none;
+  position: fixed;  /* coordinates set dynamically from textarea.getBoundingClientRect() */
+  max-height: 220px;
+  overflow-y: auto;
+  background: var(--background-primary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-s);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+  z-index: 9999;    /* above the modal overlay */
+  padding: 4px 0;
+}
+
+.quick-capture-suggestion-item {
+  padding: 6px 12px;
+  cursor: pointer;
+  font-size: var(--font-ui-small);
+  color: var(--text-normal);
+  border-radius: var(--radius-s);
+  margin: 1px 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  /* Folder hint part rendered via opacity trick in the label string */
+}
+
+.quick-capture-suggestion-item:hover {
+  background: var(--background-modifier-hover);
+}
+
+.quick-capture-suggestion-item.is-selected {
+  background: var(--interactive-accent);
+  color: var(--text-on-accent, #fff);
+}
+
+/* ---- Footer ---- */
+
+.quick-capture-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.quick-capture-hint {
+  font-size: var(--font-smaller);
+  color: var(--text-faint);
+}
+
+.quick-capture-send-btn {
+  min-width: 80px;
+}
